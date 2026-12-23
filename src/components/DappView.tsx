@@ -35,6 +35,7 @@ import { useInkWallet } from '../hooks/useInkWallet'
 import { EcosystemTab } from './EcosystemTab'
 import { TestnetPanel } from './TestnetPanel'
 import { PointsLeaderboardTab } from './PointsLeaderboardTab'
+import { ProfileMenu } from './ProfileMenu'
 
 export type DappTab =
   | 'testnet'
@@ -676,15 +677,27 @@ export function DappView({
               <InkBadge />
             </span>
             {wallet.authenticated ? (
-              <button
-                type="button"
-                onClick={wallet.disconnect}
-                className="inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg border border-[#0d0d0f]/16 bg-[#fcfbf9] px-3 font-mono text-xs font-medium text-[#0d0d0f] hover:border-[#5b3df5]"
-                title={wallet.address ? `${wallet.address} — Click to sign out` : 'Click to sign out'}
-              >
-                <span className="h-2 w-2 rounded-full bg-[#007e7a]" />
-                <span className="max-w-[140px] truncate">{wallet.userLabel || shortAddr || 'Signed in'}</span>
-              </button>
+              <ProfileMenu
+                address={wallet.address}
+                userLabel={wallet.userLabel}
+                chainId={wallet.chainId}
+                onSwitchToInk={() => wallet.switchToInk(true)}
+                onDisconnect={wallet.disconnect}
+                onOpenPortfolio={() => setTab('portfolio')}
+                onOpenQuests={() => {
+                  setTab('testnet')
+                  setTimeout(() => {
+                    document
+                      .getElementById('testnet-quests')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }, 120)
+                }}
+                onOpenPoints={() => setTab('points')}
+                onOpenFaucet={() => {
+                  setTab('testnet')
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+              />
             ) : (
               <button
                 type="button"
