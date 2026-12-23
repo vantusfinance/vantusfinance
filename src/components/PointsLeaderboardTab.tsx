@@ -227,9 +227,9 @@ export function PointsLeaderboardTab({
   )
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       {/* Header Banner */}
-      <div className="rounded-xl border border-[#5b3df5]/25 bg-[#fcfbf9] p-5 sm:p-6 shadow-[0_6px_28px_rgba(91,61,245,0.06)]">
+      <div className="min-w-0 rounded-xl border border-[#5b3df5]/25 bg-[#fcfbf9] p-4 sm:p-6 shadow-[0_6px_28px_rgba(91,61,245,0.06)]">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#5b3df5]/25 bg-[#5b3df5]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#5b3df5]">
@@ -311,27 +311,27 @@ export function PointsLeaderboardTab({
       </div>
 
       {/* Referral & Multiplier Row */}
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid min-w-0 gap-5 lg:grid-cols-12">
         {/* Referral Box */}
-        <div className="rounded-xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-5 lg:col-span-7">
-          <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0 rounded-xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-4 sm:p-5 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#0d0d0f]">
-              <Users className="h-4 w-4 text-[#5b3df5]" />
-              Referral Program (+10% Bonus Points)
+              <Users className="h-4 w-4 shrink-0 text-[#5b3df5]" />
+              <span>Referral Program (+10% Bonus Points)</span>
             </div>
-            <span className="rounded-full bg-[#007e7a]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#007e7a]">
+            <span className="shrink-0 rounded-full bg-[#007e7a]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#007e7a]">
               SEASON 1 ACTIVE
             </span>
           </div>
-          <p className="mt-1.5 text-xs text-[#66666c]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#66666c]">
             Share your personal Vantus referral link. Both you and your invitees earn a{' '}
             <span className="font-semibold text-[#0d0d0f]">+10% Points boost</span> on verified
             testnet quests and mainnet vault deposits.
           </p>
 
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-            <div className="flex flex-1 items-center justify-between gap-2 rounded-lg border border-[#0d0d0f]/15 bg-[#f4f3ef] px-3 py-2 font-mono text-xs text-[#0d0d0f]">
-              <span className="truncate">{referralUrl}</span>
+          <div className="mt-4 flex min-w-0 flex-col gap-2 sm:flex-row">
+            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-[#0d0d0f]/15 bg-[#f4f3ef] px-3 py-2 font-mono text-xs text-[#0d0d0f]">
+              <span className="min-w-0 truncate">{referralUrl}</span>
               <button
                 type="button"
                 onClick={copyReferral}
@@ -345,7 +345,7 @@ export function PointsLeaderboardTab({
               href={`https://x.com/intent/tweet?text=${shareText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#0d0d0f]/15 bg-[#fcfbf9] px-4 py-2 text-xs font-semibold text-[#0d0d0f] hover:border-[#5b3df5] hover:text-[#5b3df5]"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#0d0d0f]/15 bg-[#fcfbf9] px-4 py-2 text-xs font-semibold text-[#0d0d0f] hover:border-[#5b3df5] hover:text-[#5b3df5]"
             >
               <Share2 className="h-3.5 w-3.5" />
               Share on X
@@ -354,9 +354,9 @@ export function PointsLeaderboardTab({
         </div>
 
         {/* Multiplier Schedule */}
-        <div className="rounded-xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-5 lg:col-span-5">
+        <div className="min-w-0 rounded-xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-4 sm:p-5 lg:col-span-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#0d0d0f]">
-            <Award className="h-4 w-4 text-[#5b3df5]" />
+            <Award className="h-4 w-4 shrink-0 text-[#5b3df5]" />
             Points Multiplier Tiers
           </div>
           <div className="mt-3 space-y-2 text-xs">
@@ -367,10 +367,10 @@ export function PointsLeaderboardTab({
             ].map((item) => (
               <div
                 key={item.label}
-                className="flex items-center justify-between rounded-lg border border-[#0d0d0f]/8 bg-[#f4f3ef] px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#0d0d0f]/8 bg-[#f4f3ef] px-3 py-2"
               >
-                <span className="text-[#5c5c63]">{item.label}</span>
-                <span className={`font-mono font-bold ${item.color}`}>{item.mult}</span>
+                <span className="min-w-0 truncate text-[#5c5c63]">{item.label}</span>
+                <span className={`shrink-0 font-mono font-bold ${item.color}`}>{item.mult}</span>
               </div>
             ))}
           </div>
@@ -378,13 +378,13 @@ export function PointsLeaderboardTab({
       </div>
 
       {/* Leaderboard Table */}
-      <div className="rounded-xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <div>
+      <div className="min-w-0 rounded-xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-4 sm:p-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[#0d0d0f]">
               Season 1 Points Leaderboard (Ink Sepolia)
             </h3>
-            <p className="text-[11px] text-[#66666c]">
+            <p className="mt-0.5 text-[11px] text-[#66666c]">
               Indicative testnet standings synced with your live connected wallet score.
             </p>
           </div>
@@ -392,7 +392,7 @@ export function PointsLeaderboardTab({
             <button
               type="button"
               onClick={onConnect}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0d0d0f] px-3.5 py-2 text-xs font-semibold text-[#f4f3ef] hover:bg-[#5b3df5]"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0d0d0f] px-3.5 py-2 text-xs font-semibold text-[#f4f3ef] hover:bg-[#5b3df5] sm:w-auto"
             >
               <Wallet className="h-3.5 w-3.5" />
               Sign In to See Your Rank
@@ -400,7 +400,60 @@ export function PointsLeaderboardTab({
           )}
         </div>
 
-        <div className="mt-4 overflow-x-auto">
+        {/* Mobile Compact Rows */}
+        <div className="mt-4 divide-y divide-[#0d0d0f]/8 sm:hidden">
+          {leaderboardRows.map((row) => (
+            <div
+              key={`${row.address}-${row.isYou ? 'you' : 'seed'}-mobile`}
+              className={`flex items-center justify-between gap-3 py-3 ${
+                row.isYou ? '-mx-2 rounded-lg bg-[#5b3df5]/[0.07] px-2' : ''
+              }`}
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="w-7 shrink-0 font-mono text-xs font-bold text-[#0d0d0f]">
+                  #{row.rank}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="truncate font-mono text-xs font-semibold text-[#0d0d0f]">
+                      {row.handle}
+                    </span>
+                    {row.isYou && (
+                      <span className="shrink-0 rounded bg-[#5b3df5] px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                        You
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        row.tier === 'Gold Pioneer'
+                          ? 'bg-[#5b3df5]/12 text-[#5b3df5]'
+                          : row.tier === 'Silver Strategist'
+                          ? 'bg-[#007e7a]/12 text-[#007e7a]'
+                          : 'bg-[#0d0d0f]/8 text-[#5c5c63]'
+                      }`}
+                    >
+                      {row.tier}
+                    </span>
+                    <span className="font-mono text-[10px] text-[#66666c]">
+                      {row.multiplier} · {row.questsDone}/6
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <div className="font-mono text-xs font-bold text-[#5b3df5]">
+                  {row.points.toLocaleString()}
+                </div>
+                <div className="font-mono text-[10px] text-[#66666c]">pts</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Full Table */}
+        <div className="mt-4 hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[560px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#0d0d0f]/10 font-mono text-[10px] uppercase tracking-wider text-[#66666c]">
@@ -423,13 +476,7 @@ export function PointsLeaderboardTab({
                   }
                 >
                   <td className="py-3 pr-3 font-mono font-bold text-[#0d0d0f]">
-                    {row.rank === 1
-                      ? '#1'
-                      : row.rank === 2
-                      ? '#2'
-                      : row.rank === 3
-                      ? '#3'
-                      : `#${row.rank}`}
+                    #{row.rank}
                   </td>
                   <td className="py-3 px-3 font-mono text-[#0d0d0f]">
                     <span>{row.handle}</span>
