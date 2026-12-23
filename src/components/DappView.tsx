@@ -1889,15 +1889,18 @@ export function DappView({
               href="https://github.com/vantusfinance/vantusfinance"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[#0d0d0f]"
+              aria-label="GitHub"
+              title="vantusfinance on GitHub"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#f4f3ef] text-[#0d0d0f] transition-colors hover:border-[#5b3df5] hover:text-[#5b3df5]"
             >
-              GitHub
+              <GitHubLogoIcon className="h-3.5 w-3.5" />
             </a>
             <a
               href="https://x.com/Vantusfinance"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X"
+              title="@Vantusfinance on X"
               className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#f4f3ef] text-[#0d0d0f] transition-colors hover:border-[#5b3df5] hover:text-[#5b3df5]"
             >
               <XLogoIcon className="h-3 w-3" />

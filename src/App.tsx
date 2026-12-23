@@ -1328,26 +1328,26 @@ export function App() {
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </li>
-                <li>
+                <li className="flex items-center gap-2 pt-1">
                   <a
                     href="https://x.com/Vantusfinance"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="X"
+                    title="@Vantusfinance on X"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#f4f3ef] text-[#0d0d0f] transition-colors hover:border-[#5b3df5]/50 hover:text-[#5b3df5]"
                   >
                     <XLogoIcon className="h-3.5 w-3.5" />
                   </a>
-                </li>
-                <li>
                   <a
                     href="https://github.com/vantusfinance/vantusfinance"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#0d0d0f]"
+                    aria-label="GitHub"
+                    title="vantusfinance on GitHub"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#f4f3ef] text-[#0d0d0f] transition-colors hover:border-[#5b3df5]/50 hover:text-[#5b3df5]"
                   >
-                    GitHub
-                    <ExternalLink className="h-3 w-3" />
+                    <GitHubLogoIcon className="h-3.5 w-3.5" />
                   </a>
                 </li>
               </ul>
