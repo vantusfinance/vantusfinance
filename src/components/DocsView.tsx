@@ -12,7 +12,7 @@ import {
   Info,
 } from 'lucide-react'
 import { DOC_PAGES, type DocPage } from '../data/docs'
-import { VantusLogo, InkBadge, XLogoIcon } from './Icons'
+import { VantusLogo, InkBadge, XLogoIcon, GitHubLogoIcon } from './Icons'
 
 const GROUPS: DocPage['group'][] = ['Overview', 'Yield & Tranches', 'Security', 'Legal & Brand']
 
@@ -123,6 +123,16 @@ export function DocsView({ initialSlug = 'overview', onOpenApp, onOpenHome }: Do
             >
               Website
               <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://github.com/vantusfinance/vantusfinance"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vantus Finance on GitHub"
+              title="vantusfinance on GitHub"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#0d0d0f]/12 bg-[#fcfbf9] text-[#5c5c63] transition-colors hover:border-[#0d0d0f]/35 hover:text-[#0d0d0f]"
+            >
+              <GitHubLogoIcon className="h-4 w-4" />
             </a>
             <a
               href="https://x.com/Vantusfinance"

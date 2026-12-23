@@ -29,6 +29,7 @@ import {
   ChainIcon,
   SUPPORTED_CHAINS,
   XLogoIcon,
+  GitHubLogoIcon,
 } from './Icons'
 import { useInkWallet } from '../hooks/useInkWallet'
 import { EcosystemTab } from './EcosystemTab'
@@ -642,6 +643,16 @@ export function DappView({
           </nav>
 
           <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/vantusfinance/vantusfinance"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vantus Finance on GitHub"
+              title="vantusfinance on GitHub"
+              className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#0d0d0f]/12 bg-[#fcfbf9] text-[#5c5c63] transition-colors hover:border-[#0d0d0f]/35 hover:text-[#0d0d0f]"
+            >
+              <GitHubLogoIcon className="h-4 w-4" />
+            </a>
             <a
               href="https://x.com/Vantusfinance"
               target="_blank"

@@ -23,6 +23,7 @@ import {
   ChainIcon,
   SUPPORTED_CHAINS,
   XLogoIcon,
+  GitHubLogoIcon,
 } from './components/Icons'
 import { ProductModal } from './components/ProductModal'
 import { DappView, type DappTab } from './components/DappView'
@@ -213,6 +214,16 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <a
+              href="https://github.com/vantusfinance/vantusfinance"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vantus Finance on GitHub"
+              title="vantusfinance on GitHub"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#fcfbf9] text-[#0d0d0f] transition-colors hover:border-[#5b3df5]/50 hover:text-[#5b3df5]"
+            >
+              <GitHubLogoIcon className="h-4 w-4" />
+            </a>
+            <a
               href="https://x.com/Vantusfinance"
               target="_blank"
               rel="noopener noreferrer"
@@ -287,15 +298,26 @@ export function App() {
                 Documentation
                 <ArrowUpRight className="h-4 w-4 text-[#5b3df5]" />
               </button>
-              <a
-                href="https://x.com/Vantusfinance"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#f4f3ef] text-[#0d0d0f] transition-colors hover:border-[#5b3df5]/50 hover:text-[#5b3df5]"
-              >
-                <XLogoIcon className="h-4 w-4" />
-              </a>
+              <div className="flex items-center gap-2.5">
+                <a
+                  href="https://x.com/Vantusfinance"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#f4f3ef] text-[#0d0d0f] transition-colors hover:border-[#5b3df5]/50 hover:text-[#5b3df5]"
+                >
+                  <XLogoIcon className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://github.com/vantusfinance/vantusfinance"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0d0d0f]/14 bg-[#f4f3ef] text-[#0d0d0f] transition-colors hover:border-[#5b3df5]/50 hover:text-[#5b3df5]"
+                >
+                  <GitHubLogoIcon className="h-4 w-4" />
+                </a>
+              </div>
             </div>
 
             <div className="mt-auto border-t border-[#0d0d0f]/10 pt-5">
