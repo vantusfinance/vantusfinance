@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-fog-50: #fcfbf9;
+  --color-fog-100: #f4f3ef;
+  --color-fog-200: #ecebe6;
+  --color-fog-400: #cfcdc6;
+
+  --color-sand-200: #e0dacb;
+  --color-sand-300: #d7d0be;
+  --color-sand-700: #57534b;
+
+  --color-night-950: #1b1b1e;
+  --color-night-900: #232327;
+  --color-night-850: #2c2c31;
+  --color-night-400: #9e9d99;
+  --color-night-100: #dcdbd7;
+
+  --color-ink-black: #0d0d0f;
+  --color-muted: #66666c;
+
+  --color-brand: #5b3df5;
+  --color-brand-light: #7c5cff;
+  --color-brand-dark: #4528d6;
+  --color-brand-teal: #007e7a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f4f3ef;
+    color: #0d0d0f;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  padding-right: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(13, 13, 15, 0.13);
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(13, 13, 15, 0.13);
+}
+
+.hairline-dark-b {
+  border-bottom: 1px solid rgba(220, 219, 215, 0.12);
+}
+
+.hairline-dark-t {
+  border-top: 1px solid rgba(220, 219, 215, 0.12);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-45%);
+  }
+  100% {
+    transform: translateX(135%);
+  }
+}
+
+.animate-grid-sweep {
+  animation: sweep 24s linear infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.012);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+@keyframes float-card {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-card {
+  animation: float-card 5s ease-in-out infinite;
+}
+
+.animate-float-card-alt {
+  animation: float-card 5.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes artwork-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+.animate-artwork-breathe {
+  animation: artwork-breathe 11s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 5.5s ease-in-out infinite;
+}
+
+@keyframes spark-draw {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-spark-draw {
+  stroke-dasharray: 180;
+  animation: spark-draw 1.8s ease-out forwards;
+}
+
+@keyframes bar-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.bar-shimmer-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-shimmer-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: bar-shimmer 2.8s ease-in-out infinite;
+}
+
+@keyframes gradient-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-flow 6s ease-in-out infinite;
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+.animate-grid-drift {
+  animation: grid-drift 18s linear infinite;
+}
+
+@keyframes pulse-dot-travel {
+  0% {
+    stroke-dashoffset: 1600;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.animate-line-pulse {
+  stroke-dasharray: 90 1600;
+  animation: pulse-dot-travel 7s linear infinite;
+}
+
+.animate-line-pulse-delay {
+  stroke-dasharray: 80 1600;
+  animation: pulse-dot-travel 9s linear 3s infinite;
+}
+
