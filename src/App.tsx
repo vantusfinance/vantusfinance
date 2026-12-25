@@ -202,6 +202,9 @@ export function App() {
             <a href="#transparency" className="transition-colors hover:text-[#0d0d0f]">
               Transparency
             </a>
+            <a href="#roadmap" className="transition-colors hover:text-[#0d0d0f]">
+              Roadmap
+            </a>
             <button
               type="button"
               onClick={() => openDocs('overview')}
@@ -286,6 +289,9 @@ export function App() {
               </a>
               <a href="#transparency" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#0d0d0f]">
                 Transparency
+              </a>
+              <a href="#roadmap" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#0d0d0f]">
+                Roadmap
               </a>
               <button
                 type="button"
@@ -1143,6 +1149,163 @@ export function App() {
           </div>
         </section>
 
+        {/* PROTOCOL ROADMAP */}
+        <section id="roadmap" className="border-t border-[#0d0d0f]/10 bg-[#f4f3ef] py-18 sm:py-24">
+          <div className="container-page">
+            <Reveal>
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#5b3df5]/25 bg-[#5b3df5]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5b3df5]">
+                    Protocol Roadmap
+                  </div>
+                  <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#0d0d0f] sm:text-4xl">
+                    Path from Ink Sepolia to Mainnet Genesis.
+                  </h2>
+                  <p className="mt-2 max-w-2xl text-sm text-[#5c5c63] sm:text-base">
+                    A phased rollout prioritizing on-chain stress testing, independent security audits,
+                    and deep DeFi composability across the Ink L2 ecosystem.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openDapp('vtUSD', 'testnet', true)}
+                  className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#0d0d0f]/15 bg-[#fcfbf9] px-4 py-2 text-xs font-semibold text-[#0d0d0f] transition-colors hover:border-[#5b3df5] hover:text-[#5b3df5]"
+                >
+                  Join Phase 1 Quests
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </Reveal>
+
+            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {/* Phase 1 */}
+              <Reveal delay={60}>
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#5b3df5]/35 bg-[#fcfbf9] p-6 shadow-[0_12px_36px_rgba(91,61,245,0.08)]">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#5b3df5]">
+                        Phase 01
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#007e7a]/30 bg-[#007e7a]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#007e7a]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#007e7a] animate-pulse" />
+                        Live Now
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0d0d0f]">
+                      Ink Sepolia Testnet
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5c5c63]">
+                      End-to-end public testnet validating multi-asset minting, Core &amp; Boost
+                      tranches, and cooldown redemptions on Ink Sepolia.
+                    </p>
+                    <ul className="mt-5 space-y-2.5 text-xs text-[#3b3b42]">
+                      {[
+                        '15 smart contracts live across vtUSD, vtETH & vtBTC',
+                        'One-click on-chain faucets (tUSDC, tWETH, tkBTC)',
+                        'Privy login with automatic embedded EVM wallets',
+                        'On-chain Testnet Quests, Early Badges & Season 1 Points',
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007e7a]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="mt-6 border-t border-[#0d0d0f]/8 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => openDapp('vtUSD', 'testnet', false)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5b3df5] hover:text-[#0d0d0f]"
+                    >
+                      Open Ink Sepolia Testnet
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* Phase 2 */}
+              <Reveal delay={120}>
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#66666c]">
+                        Phase 02
+                      </span>
+                      <span className="rounded-full border border-[#5b3df5]/25 bg-[#5b3df5]/8 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#5b3df5]">
+                        Next Up
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0d0d0f]">
+                      Security Audits &amp; Risk Calibration
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5c5c63]">
+                      Hardening vault accounting, tranche loss-waterfall logic, and Reserve Fund
+                      parameters prior to mainnet capital deployment.
+                    </p>
+                    <ul className="mt-5 space-y-2.5 text-xs text-[#3b3b42]">
+                      {[
+                        'Independent smart contract security audits',
+                        'Tranche parameter & 1.8x Boost weighting calibration',
+                        'Reserve Fund sizing & drawdown stress simulations',
+                        'Public bug bounty & institutional multisig governance',
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5b3df5]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="mt-6 border-t border-[#0d0d0f]/8 pt-4 font-mono text-[11px] text-[#66666c]">
+                    Pre-Mainnet Hardening
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* Phase 3 */}
+              <Reveal delay={180}>
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#0d0d0f]/12 bg-[#fcfbf9] p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#66666c]">
+                        Phase 03
+                      </span>
+                      <span className="rounded-full border border-[#0d0d0f]/15 bg-[#f4f3ef] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#3b3b42]">
+                        Mainnet
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0d0d0f]">
+                      Ink Mainnet Genesis &amp; Composability
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5c5c63]">
+                      Production launch on Ink L2 Mainnet with ERC-4626 tranche liquidity plugged
+                      into the broader Ink DeFi ecosystem.
+                    </p>
+                    <ul className="mt-5 space-y-2.5 text-xs text-[#3b3b42]">
+                      {[
+                        'Mainnet deployment of vtUSD, vtETH & vtBTC vaults',
+                        'Season 1 Points & Early Pioneer Genesis recognition',
+                        'Target integrations across lending, DEX LPs & fixed yield',
+                        'Real-time Proof of Reserve & institutional onboarding',
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0d0d0f]/45" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="mt-6 border-t border-[#0d0d0f]/8 pt-4 font-mono text-[11px] text-[#66666c]">
+                    Ink L2 Production Launch
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         {/* CONTRAST CHARCOAL + INK VIOLET CTA BANNER */}
         <section className="py-18">
           <div className="container-page">
@@ -1308,6 +1471,11 @@ export function App() {
                   >
                     Brand Kit
                   </button>
+                </li>
+                <li>
+                  <a href="#roadmap" className="transition-colors hover:text-[#0d0d0f]">
+                    Roadmap
+                  </a>
                 </li>
               </ul>
             </div>
